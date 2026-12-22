@@ -46,7 +46,7 @@ and then:
 IV' = IV XOR Δ
 ```
 
-`C_1` is left untouched, so `Dec(C_1)` stays the same and the PKCS#7 padding remains valid. Only the first 5 bytes of the IV change.
+`C_1` is left untouched, so Dec(C_1) stays the same. We only modify the IV by Δ = sleep XOR flag!. During decryption the worker computes P_1' = Dec(C_1) XOR IV' = P_1 XOR Δ, which turns sleep into flag!. Since C_1 is unchanged, the PKCS#7 padding remains valid — only the first 5 bytes of the decrypted plaintext change.
 
 ## Exploit
 
